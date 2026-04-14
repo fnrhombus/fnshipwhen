@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>fnshipwhen - Monte Carlo Project Estimation</title>
+    <meta name="description" content="When will you actually ship? Input task estimates as ranges, run Monte Carlo simulations, get a probability distribution of your ship date." />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%8E%B2</text></svg>" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>fnshipwhen</h1>
+        <p class="tagline">When will you actually ship? Monte Carlo knows.</p>
+      </header>
+
+      <main>
+        <section class="input-section">
+          <h2>Tasks</h2>
+          <div class="table-wrapper">
+            <table id="task-table">
+              <thead>
+                <tr>
+                  <th>Task name</th>
+                  <th>Min (days)</th>
+                  <th>Max (days)</th>
+                  <th>Likely (days)</th>
+                  <th title="Can run in parallel with the previous task">Parallel</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="task-body"></tbody>
+            </table>
+          </div>
+          <button id="add-task" type="button">+ Add task</button>
+        </section>
+
+        <section class="controls">
+          <div class="start-date-group">
+            <label for="start-date">Start date</label>
+            <input type="date" id="start-date" />
+          </div>
+          <button id="simulate-btn" type="button">Simulate</button>
+          <button id="copy-link-btn" type="button">Copy link</button>
+        </section>
+
+        <section id="results" class="results hidden">
+          <h2>Results</h2>
+          <p id="summary" class="summary"></p>
+          <div class="percentile-cards" id="percentile-cards"></div>
+          <div class="chart-container">
+            <canvas id="histogram"></canvas>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>
+          <a href="https://github.com/fnrhombus/fnshipwhen" target="_blank" rel="noopener">GitHub</a>
+          &middot; Inspired by the <a href="https://filiph.github.io/unsure/" target="_blank" rel="noopener">Unsure Calculator</a>
+        </p>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
